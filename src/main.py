@@ -1,7 +1,8 @@
 import argparse
 import sys
 
-from assembler import format_fields, read_source, translate
+from assembler import (format_bytes, read_source, to_machine_code, translate,
+                       write_binary)
 from errors import AsmError
 
 EXIT_OK = 0
@@ -21,10 +22,13 @@ def parse_args(argv):
 
 def assemble(args):
     program = translate(read_source(args.source))
+    commands = to_machine_code(program)
+    data = b"".join(commands)
+    write_binary(args.output, data)
     if args.test:
-        for fields in program:
-            print(format_fields(fields))
-    print(f"Команд: {len(program)}")
+        for command in commands:
+            print(format_bytes(command))
+    print(f"Команд: {len(program)}, размер {args.output}: {len(data)} байт")
 
 
 def main(argv=None):

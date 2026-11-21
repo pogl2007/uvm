@@ -1,7 +1,8 @@
 import json
+import os
 
 from errors import AsmError
-from isa import BY_NAME, field_limit
+from isa import BY_NAME, BY_OPCODE, field_limit
 
 OP_KEY = "op"
 COMMENT_KEY = "comment"
@@ -58,5 +59,28 @@ def translate(program):
             for number, item in enumerate(program, start=1)]
 
 
-def format_fields(fields):
-    return ", ".join(f"{letter}={value}" for letter, value in fields.items())
+def encode(fields):
+    spec = BY_OPCODE[fields["A"]]
+    word = spec.opcode
+    for letter, _, start, _ in spec.fields:
+        word |= fields[letter] << start
+    return word.to_bytes(spec.size, "little")
+
+
+def to_machine_code(program):
+    return [encode(fields) for fields in program]
+
+
+def format_bytes(data):
+    return ", ".join(f"0x{byte:02X}" for byte in data)
+
+
+def write_binary(path, data):
+    folder = os.path.dirname(path)
+    try:
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        with open(path, "wb") as file:
+            file.write(data)
+    except OSError as err:
+        raise AsmError(f"Ошибка: не удалось записать {path}") from err

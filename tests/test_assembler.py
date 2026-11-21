@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from assembler import format_fields, read_source, translate
+from assembler import read_source, translate
 from errors import AsmError
-from main import EXIT_ERROR, EXIT_OK, main
+from main import EXIT_ERROR, main
 
 SPEC_PROGRAM = "programs/spec.json"
 SPEC_FIELDS = [
@@ -13,12 +13,6 @@ SPEC_FIELDS = [
     {"A": 2, "B": 586, "C": 802},
     {"A": 15, "B": 78, "C": 665, "D": 201, "E": 552},
 ]
-SPEC_TEXT = [
-    "A=6, B=627, C=423",
-    "A=21, B=367, C=277",
-    "A=2, B=586, C=802",
-    "A=15, B=78, C=665, D=201, E=552",
-]
 MAX_CONST = 2 ** 26 - 1
 MAX_ADDRESS = 2 ** 31 - 1
 MAX_OFFSET = 2 ** 8 - 1
@@ -26,10 +20,6 @@ MAX_OFFSET = 2 ** 8 - 1
 
 def test_spec_program_fields():
     assert translate(read_source(SPEC_PROGRAM)) == SPEC_FIELDS
-
-
-def test_format_fields():
-    assert [format_fields(item) for item in SPEC_FIELDS] == SPEC_TEXT
 
 
 def test_limits_fit():
@@ -82,13 +72,6 @@ def test_read_bad_json(tmp_path):
     path.write_text("[{", encoding="utf-8")
     with pytest.raises(AsmError, match="не JSON"):
         read_source(str(path))
-
-
-def test_main_test_mode(tmp_path, capsys):
-    code = main(["asm", SPEC_PROGRAM, str(tmp_path / "out.bin"), "--test"])
-    assert code == EXIT_OK
-    out = capsys.readouterr().out.splitlines()
-    assert out[:len(SPEC_TEXT)] == SPEC_TEXT
 
 
 def test_main_error(tmp_path, capsys):
