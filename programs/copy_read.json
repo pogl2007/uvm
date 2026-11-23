@@ -1,0 +1,17 @@
+[
+  {"op": "load", "const": 11, "to": 200, "comment": "массив 200-204"},
+  {"op": "load", "const": 22, "to": 201},
+  {"op": "load", "const": 33, "to": 202},
+  {"op": "load", "const": 44, "to": 203},
+  {"op": "load", "const": 55, "to": 204},
+  {"op": "load", "const": 200, "to": 210, "comment": "указатели 210-214 на элементы массива"},
+  {"op": "load", "const": 201, "to": 211},
+  {"op": "load", "const": 202, "to": 212},
+  {"op": "load", "const": 203, "to": 213},
+  {"op": "load", "const": 204, "to": 214},
+  {"op": "read", "to": 220, "ptr": 210, "comment": "mem[220+i] = mem[mem[210+i]]"},
+  {"op": "read", "to": 221, "ptr": 211},
+  {"op": "read", "to": 222, "ptr": 212},
+  {"op": "read", "to": 223, "ptr": 213},
+  {"op": "read", "to": 224, "ptr": 214}
+]

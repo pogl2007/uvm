@@ -1,0 +1,22 @@
+[
+  {"op": "load", "const": 7, "to": 200, "comment": "исходный массив 200-209"},
+  {"op": "load", "const": 42, "to": 201},
+  {"op": "load", "const": 100, "to": 202},
+  {"op": "load", "const": 255, "to": 203},
+  {"op": "load", "const": 1024, "to": 204},
+  {"op": "load", "const": 3, "to": 205},
+  {"op": "load", "const": 99999, "to": 206},
+  {"op": "load", "const": 0, "to": 207},
+  {"op": "load", "const": 65535, "to": 208},
+  {"op": "load", "const": 12345678, "to": 209},
+  {"op": "write", "from": 200, "to": 210, "comment": "копия в 210-219"},
+  {"op": "write", "from": 201, "to": 211},
+  {"op": "write", "from": 202, "to": 212},
+  {"op": "write", "from": 203, "to": 213},
+  {"op": "write", "from": 204, "to": 214},
+  {"op": "write", "from": 205, "to": 215},
+  {"op": "write", "from": 206, "to": 216},
+  {"op": "write", "from": 207, "to": 217},
+  {"op": "write", "from": 208, "to": 218},
+  {"op": "write", "from": 209, "to": 219}
+]

@@ -1,4 +1,4 @@
-OPCODE_FIELD = ("A", 0, 4)
+OPCODE_MASK = 0b11111
 
 
 class CommandSpec:
@@ -38,3 +38,11 @@ BY_OPCODE = {spec.opcode: spec for spec in BY_NAME.values()}
 
 def field_limit(start, end):
     return 1 << (end - start + 1)
+
+
+def decode_fields(spec, data):
+    word = int.from_bytes(data, "little")
+    fields = {"A": word & OPCODE_MASK}
+    for letter, _, start, end in spec.fields:
+        fields[letter] = (word >> start) & (field_limit(start, end) - 1)
+    return fields
