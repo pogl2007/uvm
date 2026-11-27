@@ -12,7 +12,7 @@
   {"op": "load", "const": 12345, "to": 323},
   {"op": "load", "const": 240, "to": 324},
   {"op": "load", "const": 67108863, "to": 325},
-  {"op": "ror", "offset": 0, "to": 330, "base": 300, "src": 320, "comment": "mem[330+i] = ror(mem[320+i], mem[mem[300]+i])"},
+  {"op": "ror", "offset": 0, "to": 330, "base": 300, "src": 320, "comment": "mem[330+i] = ror(mem[320+i], mem[310+i])"},
   {"op": "ror", "offset": 1, "to": 331, "base": 300, "src": 321},
   {"op": "ror", "offset": 2, "to": 332, "base": 300, "src": 322},
   {"op": "ror", "offset": 3, "to": 333, "base": 300, "src": 323},
