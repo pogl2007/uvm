@@ -1,0 +1,21 @@
+[
+  {"op": "load", "const": 310, "to": 300, "comment": "mem[300] = 310 — база массива сдвигов"},
+  {"op": "load", "const": 1, "to": 310, "comment": "сдвиги 310-315"},
+  {"op": "load", "const": 4, "to": 311},
+  {"op": "load", "const": 4, "to": 312},
+  {"op": "load", "const": 0, "to": 313},
+  {"op": "load", "const": 36, "to": 314},
+  {"op": "load", "const": 13, "to": 315},
+  {"op": "load", "const": 1, "to": 320, "comment": "значения 320-325"},
+  {"op": "load", "const": 74565, "to": 321},
+  {"op": "load", "const": 240, "to": 322},
+  {"op": "load", "const": 12345, "to": 323},
+  {"op": "load", "const": 240, "to": 324},
+  {"op": "load", "const": 67108863, "to": 325},
+  {"op": "ror", "offset": 0, "to": 330, "base": 300, "src": 320, "comment": "mem[330+i] = ror(mem[320+i], mem[mem[300]+i])"},
+  {"op": "ror", "offset": 1, "to": 331, "base": 300, "src": 321},
+  {"op": "ror", "offset": 2, "to": 332, "base": 300, "src": 322},
+  {"op": "ror", "offset": 3, "to": 333, "base": 300, "src": 323},
+  {"op": "ror", "offset": 4, "to": 334, "base": 300, "src": 324},
+  {"op": "ror", "offset": 5, "to": 335, "base": 300, "src": 325}
+]

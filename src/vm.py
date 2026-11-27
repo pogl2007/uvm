@@ -5,6 +5,14 @@ from errors import VmError
 from isa import BY_OPCODE, LOAD, OPCODE_MASK, READ, ROR, WRITE, decode_fields
 
 MEMORY_SIZE = 1 << 16
+WORD_BITS = 32
+WORD_MASK = (1 << WORD_BITS) - 1
+
+
+def rotate_right(value, shift):
+    shift %= WORD_BITS
+    value &= WORD_MASK
+    return ((value >> shift) | (value << (WORD_BITS - shift))) & WORD_MASK
 
 
 class Machine:
@@ -74,7 +82,9 @@ class Machine:
         self.write(fields["C"], self.read(fields["B"]))
 
     def do_ror(self, fields):
-        raise VmError("Ошибка: сдвиг будет поддержан на этапе 4")
+        value = self.read(fields["E"])
+        shift = self.read(self.read(fields["D"]) + fields["B"])
+        self.write(fields["C"], rotate_right(value, shift))
 
 
 def read_binary(path):
